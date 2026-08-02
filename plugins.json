@@ -1,0 +1,835 @@
+[
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/AniChan.cs3",
+        "status": 1,
+        "version": 19,
+        "name": "AniChan",
+        "internalName": "AniChan",
+        "authors": [
+            "raghav"
+        ],
+        "description": "Watch Anime in HD with Sub, Dub and Hardsub",
+        "fileSize": 82277,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie"
+        ],
+        "iconUrl": "https://play-lh.googleusercontent.com/YxgDK6JP2h08FlpZs__vP2otL3HKp3IXfvb9jVUt0HgWy1V9xcWbIdkH8_o9Z6QQYnRVYPatjcPTcOIpeWtI",
+        "apiVersion": 1,
+        "fileHash": "sha256-03f86a2ff19f89cc80f175e1b91adc73a28c7c9c15fd77054a90b72415fe0b8d"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/Anidap.cs3",
+        "status": 1,
+        "version": 22,
+        "name": "Anidap",
+        "internalName": "Anidap",
+        "authors": [
+            "raghav"
+        ],
+        "description": "Anime with Sub, Dub from Anidap",
+        "fileSize": 85458,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://anidap.lol/logo.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-02391177adb82366cbee0eaffa0e9f539989b64e39e893b2e5db16cbcda08274"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/AniHosts.cs3",
+        "status": 1,
+        "version": 4,
+        "name": "AniHosts",
+        "internalName": "AniHosts",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Anime with multi audio (hindi,english,sub,kannada,telugu,tamil)",
+        "fileSize": 87422,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://anihosts.xyz/icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-80747410613c15e6c6e915ce37595caa90a0a4197cfe70cf5f5b0e09f5cd9795"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/AniKotoAnime.cs3",
+        "status": 1,
+        "version": 22,
+        "name": "AniKotoAnime",
+        "internalName": "AniKotoAnime",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "AniKoto Anime - Watch Anime Sub & Dub in HD",
+        "fileSize": 64737,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://anikototv.to/AnikotoTheme/assets/images/favicon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-468165a37521309639237d0ae44f2883f470e728a3b9aec21365b3236ada8f82"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/AniLight.cs3",
+        "status": 1,
+        "version": 2,
+        "name": "AniLight",
+        "internalName": "AniLight",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Anime with Sub & Dub",
+        "fileSize": 79361,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://anilight.live/favicon-96x96.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-1b066471e2adb198fe6513eba36c16b12e9d302faca262d60ad14b1d58289e90"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/AnimeInWeb.cs3",
+        "status": 1,
+        "version": 9,
+        "name": "AnimeInWeb",
+        "internalName": "AnimeInWeb",
+        "authors": [
+            "raghav"
+        ],
+        "description": "Anime sub indo from AnimeInWeb with multiple qualities",
+        "fileSize": 71824,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "id",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA",
+            "TvSeries"
+        ],
+        "iconUrl": "https://animeinweb.com/favicon.ico",
+        "apiVersion": 1,
+        "fileHash": "sha256-d168fabd3fe4d0424a7100d044f9619296f5f6d66998c16419ec0e103b0e5217"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/AnimeTH.cs3",
+        "status": 1,
+        "version": 7,
+        "name": "AnimeTH",
+        "internalName": "AnimeTH",
+        "authors": [
+            "raghav"
+        ],
+        "description": "anime with Thai dub and sub",
+        "fileSize": 61669,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "th",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie"
+        ],
+        "iconUrl": "https://anime-th.com/favicon.ico",
+        "apiVersion": 1,
+        "fileHash": "sha256-e70397d713a421a57422aaec415312cf46f0254019ae67c87b9ee7a21978688a"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/AnimeWorldIndia.cs3",
+        "status": 1,
+        "version": 14,
+        "name": "AnimeWorldIndia",
+        "internalName": "AnimeWorldIndia",
+        "authors": [
+            "raghav"
+        ],
+        "description": "Anime World India - Hindi, Tamil, Telugu Anime & Cartoons with multi-audio",
+        "fileSize": 70181,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "hi",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "Cartoon"
+        ],
+        "iconUrl": "https://watchanimeworld.top/wp-content/uploads/AW_Smiley.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-a6f65262736d4fb5788c618c1947945ce381e93f585466743ea749a6e7c9841c"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/AniPM.cs3",
+        "status": 1,
+        "version": 11,
+        "name": "AniPM",
+        "internalName": "AniPM",
+        "authors": [
+            "raghav"
+        ],
+        "description": "Anime with Sub & Dub and multi audio",
+        "fileSize": 90974,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://www.google.com/s2/favicons?domain=ani.pm&sz=64",
+        "apiVersion": 1,
+        "fileHash": "sha256-c628020c0a2223030a3f1888ea769b24ed11ecb261b31ce084062cbc7b743b10"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/AniSuge.cs3",
+        "status": 1,
+        "version": 11,
+        "name": "AniSuge",
+        "internalName": "AniSuge",
+        "authors": [
+            "raghav"
+        ],
+        "description": "Anime from AniSuge with Sub and Dub",
+        "fileSize": 78643,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://animesuge.at/storage/media/2026/08/logo.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-ce9f2753f01030e2028b394242fb86e668ad836146acb29c95190c04b2a3c928"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/AniWaves.cs3",
+        "status": 1,
+        "version": 12,
+        "name": "AniWaves",
+        "internalName": "AniWaves",
+        "authors": [
+            "raghav"
+        ],
+        "description": "mostly 720p sub and dub anime",
+        "fileSize": 70366,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://play-lh.googleusercontent.com/F3jWPSrcSNIACoBThPkbgzWu0ejHPmlCNUTNnfOkDfTTzW027WhzhfmWaT18bYwTT9vM-gGs7bRuU8z6rqqudA",
+        "apiVersion": 1,
+        "fileHash": "sha256-7646c4e3c4ae2cb3946a20343f4cfbaacde010ab19f179c3576399b498b3b742"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/Anv.cs3",
+        "status": 1,
+        "version": 8,
+        "name": "Anv",
+        "internalName": "Anv",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Anime sub and dub",
+        "fileSize": 69022,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://anv.to/brand/icon-512.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-ead0f6006bc0894e5169b7a5d0ce4cb17559b37e605cc0d1a8d8fd0a4e948a34"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/DamiTVProvider.cs3",
+        "status": 1,
+        "version": 32,
+        "name": "DamiTVProvider",
+        "internalName": "DamiTVProvider",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Live sports in HD: football, NBA, NFL, UFC, cricket and  live sports channels",
+        "fileSize": 72898,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Live"
+        ],
+        "iconUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTAvvc01IqbjrBZ-AhXwvyrIblnaJBA04IUNKmJNRbqEh46fWVItaGuoRsj&s=10",
+        "apiVersion": 1,
+        "fileHash": "sha256-525949637e60be7e0988255e538ff7ee1c76a01aa90557a3efae085a2c86a922"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/EliteStreams.cs3",
+        "status": 1,
+        "version": 12,
+        "name": "EliteStreams",
+        "internalName": "EliteStreams",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Live sports and TV channels from JioTV+, Jio Hotstar, Sony LIV and FanCode",
+        "fileSize": 62998,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "hi",
+        "tvTypes": [
+            "Live"
+        ],
+        "iconUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvjVrQOYj-sTUXwbXmmIso7vR3mqtH_sxhXF69vtY5FXAK4M4iCaeLoatA&s=10",
+        "apiVersion": 1,
+        "fileHash": "sha256-30c7b137281ce58f811614c5f295084ca9f6d29b4bdd6337c6c2c21b19f08d76"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/GoTaku.cs3",
+        "status": 1,
+        "version": 14,
+        "name": "GoTaku",
+        "internalName": "GoTaku",
+        "authors": [
+            "raghav"
+        ],
+        "description": "Hardsub and dub from Gotaku",
+        "fileSize": 72141,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://gotaku.to/images/icons/logo-white.png?v21",
+        "apiVersion": 1,
+        "fileHash": "sha256-3a7f0b0b783ff446cbf49d45de4ab28af3eaa622b33ec46be605b7424e08da46"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/HDHub4u.cs3",
+        "status": 1,
+        "version": 1,
+        "name": "HDHub4u",
+        "internalName": "HDHub4u",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "movies and series in hindi and english",
+        "fileSize": 93308,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "hi",
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "iconUrl": "https://hdhub4u.hot/hdhub4ulogo.webp",
+        "apiVersion": 1,
+        "fileHash": "sha256-f5d8f16833e9436f709fe4a1a986ca6f7afbf91caac4ee8f6610c24d998ddb1c"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/HiCine.cs3",
+        "status": 1,
+        "version": 10,
+        "name": "HiCine",
+        "internalName": "HiCine",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "HiCine - Bollywood and Hollywood movies, web series, anime and TV shows in dual audio.",
+        "fileSize": 73014,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "hi",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AnimeMovie"
+        ],
+        "iconUrl": "https://png.pngtree.com/element_our/png/20181227/movie-icon-which-is-designed-for-all-application-purpose-new-png_287896.jpg",
+        "apiVersion": 1,
+        "fileHash": "sha256-e8e0317aa548b49c7d33c09c5832bb5191e96c193f0919d6f33a322dce6aa997"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/JustPlay.cs3",
+        "status": 1,
+        "version": 57,
+        "name": "JustPlay",
+        "internalName": "JustPlay",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Movies, series and live sports from multiple sources all in one collection of best sources with stream and download support ",
+        "fileSize": 685085,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "iconUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSknDTJSN2AhrHzfxF75gr9-qG4x-JzwHRnvPDjZP2aa-93KRaXPF1_ZQdm&s=10",
+        "apiVersion": 1,
+        "fileHash": "sha256-dae91d805f709287af588b793d538d7cc49bbce5560368ac701dd004b74b2413"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/Kdesa.cs3",
+        "status": 1,
+        "version": 12,
+        "name": "Kdesa",
+        "internalName": "Kdesa",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "KDesa - Movies, TV Shows & Anime Multi-source,Multi-audio in hindi,english etc",
+        "fileSize": 81423,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime"
+        ],
+        "iconUrl": "https://kdesa.stream/android-chrome-192x192.png?v=6",
+        "apiVersion": 1,
+        "fileHash": "sha256-4524465aafc340b025b03a1b775ffbb8d9dbea4ca079a503a1ce5355d29cc419"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/LiveTGTV + M3U PLAYER.cs3",
+        "status": 1,
+        "version": 8,
+        "name": "LiveTGTV + M3U PLAYER",
+        "internalName": "LiveTGTV + M3U PLAYER",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Indian TV channels and custom m3u playlists player",
+        "fileSize": 63205,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "hi",
+        "tvTypes": [
+            "Live"
+        ],
+        "iconUrl": "https://jiotv.catchup.cdn.jio.com/dare_images/images/Star_Gold_HD.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-11b6297752eac4d78ac75ab83345c5216d4be64ed9ebe463aa97af053194d1c7"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/LIVETVProvider.cs3",
+        "status": 1,
+        "version": 47,
+        "name": "LIVETVProvider",
+        "internalName": "LIVETVProvider",
+        "authors": [
+            "raghav,cnc"
+        ],
+        "description": "Watch LIVE TV channels & sports via LIVE TV",
+        "fileSize": 108799,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Live"
+        ],
+        "iconUrl": "https://png.pngtree.com/png-vector/20191026/ourmid/pngtree-live-icon-design-template-vector-isolated-illustration-png-image_1874482.jpg",
+        "apiVersion": 1,
+        "fileHash": "sha256-3ff3b479d4511f18d68194546dc27d7a0b9dcbf05c296f652b6ad356a2f1ab52"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/Movy.cs3",
+        "status": 1,
+        "version": 7,
+        "name": "Movy",
+        "internalName": "Movy",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Movy - Movies and TV shows with multi-language audio (English, German, French, Hindi, Spanish, Tamil and more)",
+        "fileSize": 76340,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AnimeMovie"
+        ],
+        "iconUrl": "https://www.movy.sx/icon-192x192.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-b5af506ff60a1575188bb5d7a9826594126d278b11425bbdb82305da879bd1bb"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/Multimovies.cs3",
+        "status": 1,
+        "version": 15,
+        "name": "Multimovies",
+        "internalName": "Multimovies",
+        "authors": [
+            "raghav,phisher,csksy"
+        ],
+        "description": "Multimovies - Movies, TV Shows & Anime",
+        "fileSize": 150396,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime"
+        ],
+        "iconUrl": "https://m1.multimovies.courses/assets/img/logo.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-5e42402ba53c97ecb1a2d96d20339ecac241dbd66f67510916ea7a442d66717c"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/Nepu.cs3",
+        "status": 1,
+        "version": 9,
+        "name": "Nepu",
+        "internalName": "Nepu",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Movies, shows, cartoons and anime in HD",
+        "fileSize": 87404,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AnimeMovie",
+            "Cartoon"
+        ],
+        "iconUrl": "https://play-lh.googleusercontent.com/RVADHx9LB0v5T0icvbhDrnVN32jrNMGG6MpDKWnHK6uPIQESx0yIIbQNQBCj_GcX42HqnQ6Bf1sfkTKDMSrnQQ=w240-h480-rw",
+        "apiVersion": 1,
+        "fileHash": "sha256-db10e13d9c3afd047a5a27350d187e8d3400defb15b22307c2768c5931b318ce"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/NetNaija.cs3",
+        "status": 1,
+        "version": 23,
+        "name": "NetNaija",
+        "internalName": "NetNaija",
+        "authors": [
+            "raghav"
+        ],
+        "description": "NetNaija - Watch Movies, TV Series, Anime, bollywood, Korean & Hollywood. HD streaming with multi-language.",
+        "fileSize": 101806,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://cdn.aptoide.com/imgs/9/7/c/97c80794a7f0fc0b43ea49090343c49d_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-316be99e70494f4544c453d627f53b4e6c119be39a6576d2a631c6bda6cd43f5"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/NetNaija-box.cs3",
+        "status": 1,
+        "version": 8,
+        "name": "NetNaija-box",
+        "internalName": "NetNaija-box",
+        "authors": [
+            "raghav"
+        ],
+        "description": "NetNaija-box - Multi Language Movies, Series and Live Sports. HD streaming with multiple dubs and subtitles.",
+        "fileSize": 157165,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Live"
+        ],
+        "iconUrl": "https://cdn.aptoide.com/imgs/9/7/c/97c80794a7f0fc0b43ea49090343c49d_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-a4ebfa026b5cce96629b16a9cffa934b1495dcf1b6588e1a4c19ea8f40260e37"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/NineAnime.cs3",
+        "status": 1,
+        "version": 11,
+        "name": "NineAnime",
+        "internalName": "NineAnime",
+        "authors": [
+            "raghav"
+        ],
+        "description": "anime from 9anime clone with sub and dub",
+        "fileSize": 56197,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://cachedimages.podchaser.com/256x256/aHR0cHM6Ly9pLmF1ZGlvbWFjay5jb20vOWFuaW1lcy8zODE4MDE3MGZmLndlYnA%2FbWluPXRydWUmaGVpZ2h0PTE0MDAmd2lkdGg9MTQwMA%3D%3D/aHR0cHM6Ly93d3cucG9kY2hhc2VyLmNvbS9pbWFnZXMvbWlzc2luZy1pbWFnZS5wbmc%3D",
+        "apiVersion": 1,
+        "fileHash": "sha256-abee59a1e56eadd79c71018964fdd6e9d50a8faf43e1f4624b4b6de97f36b718"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/Play4u.cs3",
+        "status": 1,
+        "version": 1,
+        "name": "Play4u",
+        "internalName": "Play4u",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Play4u - Movies and series with multi-language audio and quality options",
+        "fileSize": 63389,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "iconUrl": "https://www.google.com/s2/favicons?domain=play4u.org&sz=64",
+        "apiVersion": 1,
+        "fileHash": "sha256-4a672923b1df3fc6e708611229356a14219f38191efec5e5c2e50ffcd7ff8951"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/RaghavAnime.cs3",
+        "status": 1,
+        "version": 98,
+        "name": "RaghavAnime",
+        "internalName": "RaghavAnime",
+        "authors": [
+            "raghav"
+        ],
+        "description": "ONE STOP SOLUTION FOR ANIME(SUB,DUB,hardsub) collection of best sources",
+        "fileSize": 724366,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://www.pngall.com/wp-content/uploads/13/Anime-Logo-PNG-Images.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-db3fd45b419fee1982e54064f26c34d09b9ab61abde18df331854f826a0f1d45"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/RaghavAnimeKitsu.cs3",
+        "status": 1,
+        "version": 49,
+        "name": "RaghavAnimeKitsu",
+        "internalName": "RaghavAnimeKitsu",
+        "authors": [
+            "raghav"
+        ],
+        "description": "ONE STOP SOLUTION FOR ANIME(SUB,DUB,hardsub) collection of best sources - Kitsu Catalog",
+        "fileSize": 712061,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://www.pngall.com/wp-content/uploads/13/Anime-Logo-PNG-Images.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-31fe2ab00617e1dc0a1addaeaf62fe77e91045602c3548e27fd30ca2feddac5a"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/RareAnimesIndia.cs3",
+        "status": 1,
+        "version": 12,
+        "name": "RareAnimesIndia",
+        "internalName": "RareAnimesIndia",
+        "authors": [
+            "raghav"
+        ],
+        "description": "hindi cartoon",
+        "fileSize": 173710,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "hi",
+        "tvTypes": [
+            "Anime",
+            "Cartoon",
+            "TvSeries",
+            "Movie"
+        ],
+        "iconUrl": "https://www.rareanimes.foo/wp-content/uploads/2023/11/cropped-Rare-Animes-India.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-3f8903f9a084c3d095dda0c1791aec8f70fde05f4345ffc29f99ef7c86400356"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/ReAnime.cs3",
+        "status": 1,
+        "version": 10,
+        "name": "ReAnime",
+        "internalName": "ReAnime",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Re:ANIME - Anime with Sub & Dub",
+        "fileSize": 61223,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://reanime.wtf/logo-480.webp",
+        "apiVersion": 1,
+        "fileHash": "sha256-d960772359f6ae9cfd9830b3994ea968eae63a7194bcca3eec3e38aad2009e68"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/TheMoviesFlix.cs3",
+        "status": 1,
+        "version": 28,
+        "name": "TheMoviesFlix",
+        "internalName": "TheMoviesFlix",
+        "authors": [
+            "raghav"
+        ],
+        "description": "stream movies & TV series HINDI,ENGLISH - TheMoviesFlix Provider",
+        "fileSize": 83165,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "iconUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSj_C9WX4AwepepLyw_cF-EIJeRpqgI4wDiquYSoP9xDFFAKFtTVM-P_zo&s=10",
+        "apiVersion": 1,
+        "fileHash": "sha256-7c45eaa2260c3996263b5169f8956e02cf78dc043d158696baae8d4322a91267"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/Toonix.cs3",
+        "status": 1,
+        "version": 11,
+        "name": "Toonix",
+        "internalName": "Toonix",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "cartoons and anime in hindi, english and japanese sub",
+        "fileSize": 96542,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "hi",
+        "tvTypes": [
+            "Cartoon",
+            "Anime",
+            "Movie",
+            "TvSeries"
+        ],
+        "iconUrl": "https://toonix.bond/icon.png?df3a3feb46702fd9",
+        "apiVersion": 1,
+        "fileHash": "sha256-24c52f13a109d3220cbc1c1287e08bf47bb5b4722bffe521bfc65506c1c08cd1"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/TorrentsV1.cs3",
+        "status": 1,
+        "version": 28,
+        "name": "TorrentsV1",
+        "internalName": "TorrentsV1",
+        "authors": [
+            "raghav"
+        ],
+        "description": "Torrent support for Anime, Movies and TV via Torrentio, TorrentsDB, Animetosho and custom Stremio addons",
+        "fileSize": 123160,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA",
+            "Movie",
+            "TvSeries",
+            "Torrent"
+        ],
+        "iconUrl": "https://png.pngtree.com/element_our/png/20181227/movie-icon-which-is-designed-for-all-application-purpose-new-png_287896.jpg",
+        "apiVersion": 1,
+        "fileHash": "sha256-7a034f2cc626e6e3b8645d856bfbc2a0cdd102c7c7b4661ff4d07d9d9f386737"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/TwoDHive.cs3",
+        "status": 1,
+        "version": 22,
+        "name": "TwoDHive",
+        "internalName": "TwoDHive",
+        "authors": [
+            "raghav"
+        ],
+        "description": "Anime and movies from 2Dhive with Sub and Dub support",
+        "fileSize": 60532,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://wallpapers.com/images/hd/anime-symbols-full-metal-alchemist-homunculi-black-and-red-59twpz44gslsiv1o.jpg",
+        "apiVersion": 1,
+        "fileHash": "sha256-7cb1eac0d0aee6e9ef33494ddbed1029562d7a1b616987370406f4053d916cff"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/VegaMovies.cs3",
+        "status": 1,
+        "version": 11,
+        "name": "VegaMovies",
+        "internalName": "VegaMovies",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "Movies and series from Vegamovies and Rogmovies in one place",
+        "fileSize": 92845,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "iconUrl": "https://play-lh.googleusercontent.com/rU_X9wYHWc1V4OeSodaIhDRJF3cf7VNtc9zRcpP9Y2vHgAOttPcDqnbChe_Nx7M7KDt1oJ4hva6WXGjnPurQcuc",
+        "apiVersion": 1,
+        "fileHash": "sha256-1fcd0b3eb612995fa59b7fe9030c24a487878db8ea919856cacda8a960c418f0"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/rajdeepdevon/Forked/builds/Xanime.cs3",
+        "status": 1,
+        "version": 6,
+        "name": "Xanime",
+        "internalName": "Xanime",
+        "authors": [
+            "KSHITIJ8473"
+        ],
+        "description": "anime with sub and dub",
+        "fileSize": 57467,
+        "repositoryUrl": "https://github.com/rajdeepdevon/Forked",
+        "language": "en",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://www.google.com/s2/favicons?domain=xanime.me&sz=%size%",
+        "apiVersion": 1,
+        "fileHash": "sha256-94cd510f68361bdcf0c87e2a26029b19102e4c38e36d7850baa77fe3ccd8b8dc"
+    }
+]
