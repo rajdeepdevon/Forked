@@ -54,7 +54,6 @@ jobs:
               with open(path, "r", encoding="utf-8") as f:
                   code = f.read()
               code = re.sub(r"(fun\s+checkAndShow\s*\([^)]*\)\s*\{)", r"\1 return;", code)
-              code = re.sub(r"(GOAL_URL\s*=\s*)\"[^\"]+\"", r"\1\"\"", code)
               with open(path, "w", encoding="utf-8") as f:
                   f.write(code)
               count += 1
