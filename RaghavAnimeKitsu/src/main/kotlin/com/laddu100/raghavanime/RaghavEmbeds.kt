@@ -17,6 +17,8 @@ object RaghavEmbeds {
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
     private val m3u8Regex = Regex("""https?://[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*""")
+    private val flixEmbedId = Regex("""/e/([a-z0-9]+)""", RegexOption.IGNORE_CASE)
+    private val flixVariant = Regex("""[?&]v=(\d+)""")
 
     fun hostOf(url: String): String = try {
         URL(url).host
@@ -105,10 +107,13 @@ object RaghavEmbeds {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
-        // One plain MKV with both audio tracks and the subtitles inside: no proxy, no decryption
-        val file = FlixDownload.resolve(embedUrl) ?: return false
+        val id = flixEmbedId.find(embedUrl)?.groupValues?.get(1) ?: return false
+        val variant = flixVariant.find(embedUrl)?.groupValues?.get(1)?.toIntOrNull() ?: 1
+        val waitMs = if (variant == 3) 30000L else 12000L
+        val file = FlixDownload.resolve(id, variant, waitMs) ?: return false
+        val name = if (variant == 3) "$label (Hardsub)" else label
         callback.invoke(
-            newExtractorLink(sourceTag, label, file.url, type = ExtractorLinkType.VIDEO) {
+            newExtractorLink(sourceTag, name + (file.size?.let { " ($it)" } ?: ""), file.url, type = ExtractorLinkType.VIDEO) {
                 file.quality?.let { this.quality = it }
                 this.headers = file.headers
             }

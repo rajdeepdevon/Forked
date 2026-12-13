@@ -26,13 +26,12 @@ import com.lagradost.cloudstream3.utils.AppUtils.toJson
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.lagradost.cloudstream3.utils.newExtractorLink
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
-import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import com.raghav.donation.DonationManager
 
 class ReAnimeProvider : MainAPI() {
@@ -205,6 +204,9 @@ class ReAnimeProvider : MainAPI() {
             .replace(Regex("<[^>]+>"), "")
             .trim()
 
+    private val embedIdPattern = Regex("""/e/([a-z0-9]+)""", RegexOption.IGNORE_CASE)
+    private val variantPattern = Regex("""[?&]v=(\d+)""")
+
     override suspend fun loadLinks(
         data: String,
         isCasting: Boolean,
@@ -221,30 +223,51 @@ class ReAnimeProvider : MainAPI() {
         val servers = ReAnimeApi.flixServers(ref.anilistId, ref.tmdbId, ref.season, ref.ep)
         if (servers.isEmpty()) return false
 
-        // Every server of an episode (HD-1/HD-2, sub/dub) points at the same flixcloud file:
-        // one MKV with both the Japanese and English audio and all subtitles inside
-        val embeds = servers.mapNotNull { s ->
-            s.dataLink?.takeIf { it.startsWith("http") && FlixDownload.embedId(it) != null }
-        }.distinctBy { FlixDownload.embedId(it) }
+        val embeds = servers.mapNotNull { server ->
+            val link = server.dataLink?.takeIf { it.startsWith("http") } ?: return@mapNotNull null
+            val id = embedIdPattern.find(link)?.groupValues?.get(1) ?: return@mapNotNull null
+            val variant = variantPattern.find(link)?.groupValues?.get(1)?.toIntOrNull() ?: 1
+            id to variant
+        }.distinct()
 
-        val any = AtomicBoolean(false)
+        val softsub = embeds.filter { it.second != 3 }.minByOrNull { it.second } ?: embeds.firstOrNull()
+        val hardsub = embeds.firstOrNull { it.second == 3 }
+        if (softsub == null && hardsub == null) return false
 
+        var any = false
         coroutineScope {
-            embeds.map { embedUrl ->
-                async {
-                    val file = FlixDownload.resolve(embedUrl) ?: return@async
-                    any.set(true)
-                    val label = "Re:ANIME - Sub & Dub" + (file.size?.let { " ($it)" } ?: "")
-                    callback.invoke(
-                        newExtractorLink(label, label, file.url, type = ExtractorLinkType.VIDEO) {
-                            file.quality?.let { this.quality = it }
-                            this.headers = file.headers
-                        }
-                    )
+            val softJob = async {
+                softsub?.let { (id, variant) ->
+                    FlixDownload.resolve(id, variant, 12000L)?.let { file ->
+                        any = true
+                        val label = "Re:ANIME - Sub & Dub" + (file.size?.let { " ($it)" } ?: "")
+                        callback.invoke(
+                            newExtractorLink(name, label, file.url, type = ExtractorLinkType.VIDEO) {
+                                file.quality?.let { this.quality = it }
+                                this.headers = file.headers
+                            }
+                        )
+                    }
                 }
             }
-        }.forEach { it.join() }
+            val hardJob = async {
+                hardsub?.let { (id, _) ->
+                    FlixDownload.resolve(id, 3, 45000L)?.let { file ->
+                        any = true
+                        val label = "Re:ANIME Hardsub" + (file.size?.let { " ($it)" } ?: "")
+                        callback.invoke(
+                            newExtractorLink(name, label, file.url, type = ExtractorLinkType.VIDEO) {
+                                file.quality?.let { this.quality = it }
+                                this.headers = file.headers
+                            }
+                        )
+                    }
+                }
+            }
+            softJob.join()
+            hardJob.join()
+        }
 
-        return any.get()
+        return any
     }
 }
