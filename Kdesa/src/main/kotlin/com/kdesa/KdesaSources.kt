@@ -281,19 +281,21 @@ class KdesaSources(private val parent: String) {
             val url = playableUrl(stream.url) ?: playableUrl(stream.proxyUrl) ?: return@mapNotNull null
             val display = stream.provider?.takeIf { it.isNotBlank() } ?: providerName
             val trackName = stream.name?.takeIf { it.isNotBlank() }
-            val label = stream.label?.takeIf { it.isNotBlank() }
+            val bigBang = provider.equals("bigbang", true) || providerName.contains("bigbang", true)
+            var label = stream.label?.takeIf { it.isNotBlank() }
                 ?: if (trackName != null) "$display \u00b7 $trackName" else display
-            val quality = qualityFromUrl(url)
+            if (bigBang && !label.contains("1080p", true)) label = "$label 1080p"
+            var quality = qualityFromUrl(url)
                 .takeIf { it != Qualities.Unknown.value }
                 ?: qualityFromHeight(maxRes).takeIf { it != Qualities.Unknown.value }
                 ?: qualityFromLabel(label)
+            if (bigBang) quality = qualityFromHeight(1080)
             val linkType = if (stream.type?.equals("mp4", true) == true) {
                 ExtractorLinkType.VIDEO
             } else {
                 ExtractorLinkType.M3U8
             }
-            val proxy = provider.equals("bigbang", true) || providerName.contains("bigbang", true)
-            StreamRef(label, url, quality, linkType, proxy)
+            StreamRef(label, url, quality, linkType, bigBang)
         }
         return ProviderResult(streams, parsed.subtitles.orEmpty())
     }
@@ -335,14 +337,16 @@ class KdesaSources(private val parent: String) {
             label: String,
             rawUrl: String?,
             type: ExtractorLinkType = ExtractorLinkType.M3U8,
-            proxy: Boolean = false
+            proxy: Boolean = false,
+            quality: Int? = null
         ) {
             val url = playableUrl(rawUrl) ?: return
-            streams.add(StreamRef(label, url, qualityFromUrl(url), type, proxy))
+            streams.add(StreamRef(label, url, quality ?: qualityFromUrl(url), type, proxy))
         }
 
-        addStream("BigBang 1", meta.bigbangUrl, proxy = true)
-        addStream("BigBang 2", meta.bigbangFallback, proxy = true)
+        // the master tops out at 1080p, tag it so the player sorts it first
+        addStream("BigBang 1 1080p", meta.bigbangUrl, proxy = true, quality = qualityFromHeight(1080))
+        addStream("BigBang 2 1080p", meta.bigbangFallback, proxy = true, quality = qualityFromHeight(1080))
         addStream("Vexon", meta.vexonUrl)
         addStream("Evion", meta.evionUrl)
         addStream(
