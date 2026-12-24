@@ -18,6 +18,7 @@ object RaghavEmbeds {
 
     private val m3u8Regex = Regex("""https?://[^\s"'<>\\]+\.m3u8[^\s"'<>\\]*""")
     private val flixEmbedId = Regex("""/e/([a-z0-9]+)""", RegexOption.IGNORE_CASE)
+    private const val MAIN_SOURCE = "RaghavAnime(Kitsu)"
     private val flixVariant = Regex("""[?&]v=(\d+)""")
 
     fun hostOf(url: String): String = try {
@@ -109,12 +110,23 @@ object RaghavEmbeds {
     ): Boolean {
         val id = flixEmbedId.find(embedUrl)?.groupValues?.get(1) ?: return false
         val variant = flixVariant.find(embedUrl)?.groupValues?.get(1)?.toIntOrNull() ?: 1
-        val file = FlixDownload.resolve(id, variant) ?: return false
-        val name = if (variant == 3) "$label (Hardsub)" else label
+        val resolved = FlixStream.resolve(id, variant, referer) ?: return false
+        val hardsub = variant == 3
+        if (!hardsub) {
+            resolved.subtitles.forEach { sub ->
+                subtitleCallback.invoke(SubtitleFile(sub.language, sub.url))
+            }
+        }
+        val name = if (hardsub) "$label (Hardsub)" else "ReAnime HD-$variant DUB & SUB"
+        // source is the registered main api name so the player finds the
+        // playlist interceptor registered on it
         callback.invoke(
-            newExtractorLink(sourceTag, name + (file.size?.let { " ($it)" } ?: ""), file.url, type = ExtractorLinkType.VIDEO) {
-                file.quality?.let { this.quality = it }
-                this.headers = file.headers
+            newExtractorLink(MAIN_SOURCE, name, resolved.masterUrl, type = ExtractorLinkType.M3U8) {
+                resolved.quality?.let { this.quality = it }
+                this.headers = mapOf(
+                    "User-Agent" to FlixStream.USER_AGENT,
+                    "Referer" to resolved.embedUrl
+                )
             }
         )
         return true
