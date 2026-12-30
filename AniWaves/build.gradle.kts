@@ -1,4 +1,4 @@
-version = 12
+version = 14
 
 dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")

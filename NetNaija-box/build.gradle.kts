@@ -1,4 +1,4 @@
-version = 11
+version = 14
 
 android {
     namespace = "com.netnaija.app"
