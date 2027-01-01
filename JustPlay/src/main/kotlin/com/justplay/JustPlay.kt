@@ -6,6 +6,7 @@ import com.lagradost.cloudstream3.utils.AppUtils.parseJson
 import com.lagradost.cloudstream3.utils.AppUtils.toJson
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
+import okhttp3.Interceptor
 import com.raghav.donation.DonationManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -111,7 +112,8 @@ class JustPlay : MainAPI() {
             SiteRow("movielinkbd", "MovieLinkBD", "Movies and series download servers"),
             SiteRow("play4u", "Play4u", "Multi language movies and series"),
             SiteRow("7movies", "7Movies", "Multi source streams"),
-            SiteRow("cno", "Cno", "High quality streams from Cno")
+            SiteRow("cno", "Cno", "High quality streams from Cno"),
+            SiteRow("bingeapi", "BingeAPI", "4K and HD streams from Binge")
         )
 
         private val tmdbRows = listOf(
@@ -262,6 +264,9 @@ class JustPlay : MainAPI() {
             }
         }
     }
+
+    override fun getVideoInterceptor(link: ExtractorLink): Interceptor? =
+        BingeSite.decryptInterceptor()
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         DonationManager.checkAndShow()
@@ -587,7 +592,8 @@ class JustPlay : MainAPI() {
             SiteEntry("movy") { r, s, c -> MovySite.invoke(r, s, c) },
             SiteEntry("movielinkbd") { r, s, c -> MoviesLinkBdSite.invoke(r, s, c) },
             SiteEntry("play4u") { r, s, c -> Play4uSite.invoke(r, s, c) },
-            SiteEntry("7movies") { r, s, c -> SevenMoviesSite.invoke(r, s, c) }
+            SiteEntry("7movies") { r, s, c -> SevenMoviesSite.invoke(r, s, c) },
+            SiteEntry("bingeapi") { r, s, c -> BingeSite.invoke(r, s, c) }
         )
 
         val active = allSites.filter { siteEnabled(it.id) }
@@ -609,8 +615,11 @@ class JustPlay : MainAPI() {
                 held.clear()
                 out
             }
-            batch.sortedWith(compareBy({ it.type == ExtractorLinkType.VIDEO }, { -it.quality }))
-                .forEach(callback)
+            val sorted = batch.sortedWith(
+                compareBy<ExtractorLink> { it.type == ExtractorLinkType.VIDEO }
+                    .thenByDescending { it.quality }
+            )
+            sorted.forEach(callback)
         }
 
         val guardedCallback: (ExtractorLink) -> Unit = label@{ link ->
