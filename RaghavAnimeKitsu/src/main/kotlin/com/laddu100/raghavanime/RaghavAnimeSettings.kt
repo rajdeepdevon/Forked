@@ -2,8 +2,10 @@ package com.laddu100.raghavanime
 
 import android.app.Dialog
 import android.content.Context
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -13,16 +15,20 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Shader
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
 import android.text.InputType
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
+import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
+import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.CompoundButton
 import android.widget.EditText
@@ -34,11 +40,14 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SwitchCompat
+import com.lagradost.api.Log
 import com.lagradost.cloudstream3.MainActivity
 import com.lagradost.cloudstream3.app
+import com.lagradost.cloudstream3.ui.settings.Globals
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.Request
@@ -70,6 +79,189 @@ object RaghavAnimeSettings {
         setColor(color)
         cornerRadius = dp(ctx, radiusDp).toFloat()
         if (strokeDp > 0) setStroke(dp(ctx, strokeDp), strokeColor)
+    }
+
+    private fun isTv(ctx: Context): Boolean = try {
+        Globals.isLayout(Globals.TV or Globals.EMULATOR)
+    } catch (e: Throwable) {
+        Log.d("RaghavAnimeSettings", "layout check failed: ${e.javaClass.simpleName}")
+        (ctx.resources.configuration.uiMode and Configuration.UI_MODE_TYPE_MASK) ==
+            Configuration.UI_MODE_TYPE_TELEVISION
+    }
+
+    private fun makeFocusableOnTv(view: View, tv: Boolean) {
+        if (!tv) return
+        view.isFocusable = true
+        view.isFocusableInTouchMode = true
+    }
+
+    private fun focusBackground(normal: Drawable, focused: Drawable): StateListDrawable =
+        StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_focused), focused)
+            addState(intArrayOf(), normal)
+        }
+
+    private fun rowFocusBackground(ctx: Context, radiusDp: Int): StateListDrawable =
+        focusBackground(
+            shape(SURFACE, radiusDp, ctx, 1, BORDER),
+            shape(SURFACE_2, radiusDp, ctx, 2, ACCENT_HI)
+        )
+
+    private fun darkButtonFocusBackground(ctx: Context, radiusDp: Int): StateListDrawable =
+        focusBackground(
+            shape(SURFACE_2, radiusDp, ctx, 1, BORDER_HI),
+            shape(0xFF3A3A40.toInt(), radiusDp, ctx, 2, ACCENT_HI)
+        )
+
+    private fun accentGradient(
+        ctx: Context, radiusDp: Int, colors: IntArray, strokeColor: Int
+    ): GradientDrawable = GradientDrawable().apply {
+        orientation = GradientDrawable.Orientation.LEFT_RIGHT
+        this.colors = colors
+        cornerRadius = dp(ctx, radiusDp).toFloat()
+        if (strokeColor != 0) setStroke(dp(ctx, 2), strokeColor)
+    }
+
+    private fun accentButtonFocusBackground(ctx: Context, radiusDp: Int): StateListDrawable =
+        focusBackground(
+            accentGradient(ctx, radiusDp, intArrayOf(ACCENT_HI, ACCENT_DEEP), 0),
+            accentGradient(
+                ctx, radiusDp,
+                intArrayOf(0xFF66B0FF.toInt(), 0xFF1E82FF.toInt()), Color.WHITE
+            )
+        )
+
+    private fun lightButtonFocusBackground(ctx: Context, radiusDp: Int): StateListDrawable {
+        fun gradient(strokeColor: Int): GradientDrawable = GradientDrawable().apply {
+            orientation = GradientDrawable.Orientation.LEFT_RIGHT
+            colors = intArrayOf(0xFFFFFFFF.toInt(), 0xFFD9D9DE.toInt())
+            cornerRadius = dp(ctx, radiusDp).toFloat()
+            if (strokeColor != 0) setStroke(dp(ctx, 2), strokeColor)
+        }
+        return focusBackground(gradient(0), gradient(ACCENT_HI))
+    }
+
+    private fun cellFocusBackground(ctx: Context): StateListDrawable =
+        focusBackground(
+            shape(Color.TRANSPARENT, 10, ctx),
+            shape(0x330A84FF.toInt(), 10, ctx, 2, ACCENT_HI)
+        )
+
+    private fun fieldFocusBackground(ctx: Context, focused: Boolean): GradientDrawable =
+        if (focused) shape(SURFACE_2, 16, ctx, 2, ACCENT_HI)
+        else shape(SURFACE, 16, ctx, 1, BORDER)
+
+    private fun showKeyboard(field: EditText) {
+        field.requestFocus()
+        field.post {
+            val imm = field.context.getSystemService(Context.INPUT_METHOD_SERVICE)
+                as? InputMethodManager
+            imm?.showSoftInput(field, InputMethodManager.SHOW_IMPLICIT)
+        }
+    }
+
+    private fun findFirstFocusable(view: View): View? {
+        if (view.visibility != View.VISIBLE || !view.isEnabled) return null
+        if (view.isFocusable) return view
+        if (view is ViewGroup) {
+            for (i in 0 until view.childCount) {
+                findFirstFocusable(view.getChildAt(i))?.let { return it }
+            }
+        }
+        return null
+    }
+
+    private fun TvScrollView(ctx: Context): ScrollView = ScrollView(ctx).apply {
+        descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
+        isFocusableInTouchMode = false
+        setOnKeyListener { _, keyCode, event ->
+            if (event.action == KeyEvent.ACTION_DOWN) {
+                val focused = findFocus()
+                if (focused == null || focused == this) {
+                    when (keyCode) {
+                        KeyEvent.KEYCODE_DPAD_UP -> {
+                            if (canScrollVertically(-1)) {
+                                smoothScrollBy(0, -height / 2)
+                                true
+                            } else false
+                        }
+                        KeyEvent.KEYCODE_DPAD_DOWN -> {
+                            if (canScrollVertically(1)) {
+                                smoothScrollBy(0, height / 2)
+                                true
+                            } else false
+                        }
+                        else -> false
+                    }
+                } else false
+            } else false
+        }
+        setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                val target = findFirstFocusable(this)
+                target?.post { target.requestFocus() }
+            }
+        }
+    }
+
+    private fun View.clickOnCenterKey(tv: Boolean) {
+        if (!tv) return
+        setOnKeyListener { _, keyCode, event ->
+            if (keyCode == KeyEvent.KEYCODE_DPAD_CENTER ||
+                keyCode == KeyEvent.KEYCODE_ENTER ||
+                keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER
+            ) {
+                when (event.action) {
+                    KeyEvent.ACTION_DOWN -> {
+                        if (isEnabled) {
+                            animate().scaleX(0.97f).scaleY(0.97f).setDuration(90).start()
+                        }
+                        true
+                    }
+                    KeyEvent.ACTION_UP -> {
+                        animate().scaleX(1f).scaleY(1f).setDuration(130).start()
+                        if (isEnabled) performClick()
+                        true
+                    }
+                    else -> true
+                }
+            } else false
+        }
+    }
+
+    private fun View.keepFocusInView() {
+        setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) requestRectangleOnScreen(android.graphics.Rect(0, 0, width, height))
+        }
+    }
+
+    private fun AlertDialog.applyTvFocus(tv: Boolean, focusNegative: Boolean) {
+        if (!tv) return
+        val buttons: List<Button?> = listOf(
+            getButton(DialogInterface.BUTTON_POSITIVE),
+            getButton(DialogInterface.BUTTON_NEGATIVE),
+            getButton(DialogInterface.BUTTON_NEUTRAL)
+        )
+        buttons.filterNotNull().forEach { button ->
+            makeFocusableOnTv(button, true)
+            val normalColor = button.currentTextColor
+            button.setOnFocusChangeListener { view, hasFocus ->
+                (view as TextView).setTextColor(if (hasFocus) ACCENT_HI else normalColor)
+                view.animate().scaleX(if (hasFocus) 1.06f else 1f)
+                    .scaleY(if (hasFocus) 1.06f else 1f).setDuration(120).start()
+            }
+        }
+        val preferred = getButton(
+            if (focusNegative) DialogInterface.BUTTON_NEGATIVE
+            else DialogInterface.BUTTON_POSITIVE
+        )
+        val fallback = getButton(
+            if (focusNegative) DialogInterface.BUTTON_POSITIVE
+            else DialogInterface.BUTTON_NEGATIVE
+        )
+        (preferred ?: fallback)?.let { button ->
+            button.post { button.requestFocus() }
+        }
     }
 
     private fun themedSwitch(ctx: Context): SwitchCompat = SwitchCompat(ctx).apply {
@@ -183,12 +375,15 @@ object RaghavAnimeSettings {
         sub: String,
         onClick: () -> Unit
     ): LinearLayout {
+        val tv = isTv(ctx)
         val row = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = shape(SURFACE, 18, ctx, 1, BORDER)
+            background = if (tv) rowFocusBackground(ctx, 18)
+            else shape(SURFACE, 18, ctx, 1, BORDER)
             setPadding(dp(ctx, 16), dp(ctx, 18), dp(ctx, 16), dp(ctx, 18))
             isClickable = true
+            makeFocusableOnTv(this, tv)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
@@ -252,6 +447,8 @@ object RaghavAnimeSettings {
             }
         }
         row.setOnClickListener { onClick() }
+        row.clickOnCenterKey(tv)
+        row.keepFocusInView()
         return row
     }
 
@@ -279,10 +476,12 @@ object RaghavAnimeSettings {
         initial: Boolean,
         onChange: (Boolean) -> Unit
     ): Pair<LinearLayout, SwitchCompat> {
+        val tv = isTv(ctx)
         val row = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = shape(SURFACE, 16, ctx, 1, BORDER)
+            background = if (tv) rowFocusBackground(ctx, 16)
+            else shape(SURFACE, 16, ctx, 1, BORDER)
             setPadding(dp(ctx, 16), dp(ctx, 15), dp(ctx, 16), dp(ctx, 15))
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
@@ -308,14 +507,25 @@ object RaghavAnimeSettings {
         sw.setOnCheckedChangeListener { _: CompoundButton, v: Boolean -> onChange(v) }
         row.addView(sw)
         row.setOnClickListener { sw.toggle() }
+        if (tv) {
+            makeFocusableOnTv(row, true)
+            sw.isFocusable = false
+            sw.isFocusableInTouchMode = false
+            sw.isClickable = false
+            row.clickOnCenterKey(true)
+            row.keepFocusInView()
+        }
         return row to sw
     }
 
     private fun subWindow(
         ctx: Context,
         title: String,
+        onDismiss: (() -> Unit)? = null,
+        initialFocus: (() -> View?)? = null,
         body: (LinearLayout) -> Unit
     ) {
+        val tv = isTv(ctx)
         val dlg = Dialog(ctx).apply { requestWindowFeature(Window.FEATURE_NO_TITLE) }
         val root = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
@@ -335,7 +545,7 @@ object RaghavAnimeSettings {
         }
         root.addView(sub)
 
-        val scroll = ScrollView(ctx)
+        val scroll = if (tv) TvScrollView(ctx) else ScrollView(ctx)
         val bodyRoot = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
         scroll.addView(bodyRoot)
         root.addView(scroll, LinearLayout.LayoutParams(
@@ -345,12 +555,23 @@ object RaghavAnimeSettings {
 
         val close = Button(ctx).apply {
             text = "CLOSE"; textSize = 13f; letterSpacing = 0.18f
-            setTextColor(BG); background = shape(TEXT, 14, ctx)
+            setTextColor(BG)
+            background = if (tv) {
+                focusBackground(
+                    shape(TEXT, 14, ctx),
+                    shape(0xFFE8E8ED.toInt(), 14, ctx, 2, ACCENT_HI)
+                )
+            } else {
+                shape(TEXT, 14, ctx)
+            }
             isAllCaps = false; setTypeface(typeface, Typeface.BOLD)
+            makeFocusableOnTv(this, tv)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(ctx, 52)
             ).apply { topMargin = dp(ctx, 16) }
             setOnClickListener { dlg.dismiss() }
+            clickOnCenterKey(tv)
+            keepFocusInView()
         }
         root.addView(close)
 
@@ -359,12 +580,22 @@ object RaghavAnimeSettings {
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT
         )
         dlg.window?.setBackgroundDrawable(shape(BG, 0, ctx))
-        dlg.setOnShowListener {
-            listOf(header, sub, close).forEachIndexed { i, v -> stagger(v, i, 40L) }
-            for (i in 0 until bodyRoot.childCount) {
-                stagger(bodyRoot.getChildAt(i), i + 1, 45L)
+        if (tv) {
+            dlg.setOnShowListener {
+                val target = initialFocus?.invoke()?.takeIf { it.isFocusable }
+                    ?: findFirstFocusable(bodyRoot)
+                    ?: close
+                target.post { if (!target.requestFocus()) close.requestFocus() }
+            }
+        } else {
+            dlg.setOnShowListener {
+                listOf(header, sub, close).forEachIndexed { i, v -> stagger(v, i, 40L) }
+                for (i in 0 until bodyRoot.childCount) {
+                    stagger(bodyRoot.getChildAt(i), i + 1, 45L)
+                }
             }
         }
+        if (onDismiss != null) dlg.setOnDismissListener { onDismiss() }
         dlg.show()
     }
 
@@ -376,6 +607,7 @@ object RaghavAnimeSettings {
             if (p is android.app.Activity) { ctx = p; break }
             p = p.baseContext
         }
+        val tv = isTv(ctx)
 
         val dlg = Dialog(ctx).apply { requestWindowFeature(Window.FEATURE_NO_TITLE) }
         val root = LinearLayout(ctx).apply {
@@ -445,26 +677,35 @@ object RaghavAnimeSettings {
         val close = Button(ctx).apply {
             text = "CLOSE"; textSize = 13f; letterSpacing = 0.18f
             setTextColor(BG)
-            background = GradientDrawable().apply {
-                orientation = GradientDrawable.Orientation.LEFT_RIGHT
-                colors = intArrayOf(0xFFFFFFFF.toInt(), 0xFFD9D9DE.toInt())
-                cornerRadius = dp(ctx, 14).toFloat()
+            background = if (tv) {
+                lightButtonFocusBackground(ctx, 14)
+            } else {
+                GradientDrawable().apply {
+                    orientation = GradientDrawable.Orientation.LEFT_RIGHT
+                    colors = intArrayOf(0xFFFFFFFF.toInt(), 0xFFD9D9DE.toInt())
+                    cornerRadius = dp(ctx, 14).toFloat()
+                }
             }
             isAllCaps = false; setTypeface(typeface, Typeface.BOLD)
+            makeFocusableOnTv(this, tv)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(ctx, 52)
             ).apply { topMargin = dp(ctx, 24) }
             setOnClickListener { dlg.dismiss() }
+            clickOnCenterKey(tv)
+            keepFocusInView()
         }
         root.addView(close)
 
-        hero.alpha = 0f; hero.translationY = 28f
-        hero.scaleX = 0.94f; hero.scaleY = 0.94f
-        section.alpha = 0f; section.translationX = 70f
-        featuresRow.alpha = 0f; featuresRow.translationX = 70f
-        postersRow.alpha = 0f; postersRow.translationX = 70f
-        perfRow.alpha = 0f; perfRow.translationX = 70f
-        close.alpha = 0f
+        if (!tv) {
+            hero.alpha = 0f; hero.translationY = 28f
+            hero.scaleX = 0.94f; hero.scaleY = 0.94f
+            section.alpha = 0f; section.translationX = 70f
+            featuresRow.alpha = 0f; featuresRow.translationX = 70f
+            postersRow.alpha = 0f; postersRow.translationX = 70f
+            perfRow.alpha = 0f; perfRow.translationX = 70f
+            close.alpha = 0f
+        }
 
         dlg.setContentView(root)
         dlg.window?.setLayout(
@@ -472,49 +713,64 @@ object RaghavAnimeSettings {
         )
         dlg.window?.setBackgroundDrawable(shape(BG, 0, ctx))
 
-        dlg.setOnShowListener {
-            hero.animate().alpha(1f).translationY(0f).scaleX(1f).scaleY(1f)
-                .setDuration(460).setInterpolator(DecelerateInterpolator()).start()
-            slideIn(section, 0)
-            slideIn(featuresRow, 1)
-            slideIn(postersRow, 2)
-            slideIn(perfRow, 3)
-            close.animate().alpha(1f).setStartDelay(320).setDuration(350)
-                .setInterpolator(DecelerateInterpolator()).start()
+        if (tv) {
+            dlg.setOnShowListener {
+                featuresRow.post { if (!featuresRow.requestFocus()) close.requestFocus() }
+            }
+        } else {
+            dlg.setOnShowListener {
+                hero.animate().alpha(1f).translationY(0f).scaleX(1f).scaleY(1f)
+                    .setDuration(460).setInterpolator(DecelerateInterpolator()).start()
+                slideIn(section, 0)
+                slideIn(featuresRow, 1)
+                slideIn(postersRow, 2)
+                slideIn(perfRow, 3)
+                close.animate().alpha(1f).setStartDelay(320).setDuration(350)
+                    .setInterpolator(DecelerateInterpolator()).start()
+            }
         }
         dlg.show()
     }
 
     private fun saveAndRestartButton(ctx: Context, onSave: () -> Unit): Button =
         Button(ctx).apply {
+            val tv = isTv(ctx)
             text = "SAVE & RESTART"; textSize = 15f
             setTextColor(Color.WHITE); setTypeface(typeface, Typeface.BOLD)
             letterSpacing = 0.03f
             stateListAnimator = null
             isAllCaps = false
-            background = GradientDrawable().apply {
+            background = if (tv) accentButtonFocusBackground(ctx, 16)
+            else GradientDrawable().apply {
                 orientation = GradientDrawable.Orientation.LEFT_RIGHT
                 colors = intArrayOf(ACCENT_HI, ACCENT_DEEP)
                 cornerRadius = dp(ctx, 16).toFloat()
             }
+            makeFocusableOnTv(this, tv)
             layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply { topMargin = dp(ctx, 12) }
             setPadding(0, dp(ctx, 15), 0, dp(ctx, 15))
             setOnClickListener { onSave() }
+            clickOnCenterKey(tv)
+            keepFocusInView()
         }
 
     private fun confirmRestart(ctx: Context, message: String) {
-        AlertDialog.Builder(ctx)
+        val dialog = AlertDialog.Builder(ctx)
             .setTitle("Restart Required")
             .setMessage(message)
             .setPositiveButton("Restart") { _, _ -> restartApp(ctx) }
             .setNegativeButton("Later") { _, _ ->
                 try {
                     MainActivity.reloadHomeEvent.invoke(true)
-                } catch (_: Throwable) {}
+                } catch (e: Throwable) {
+                    Log.d("RaghavAnimeSettings", "home reload failed: ${e.javaClass.simpleName}")
+                }
             }
-            .show()
+            .create()
+        dialog.show()
+        dialog.applyTvFocus(isTv(ctx), focusNegative = true)
     }
 
     private fun restartApp(ctx: Context) {
@@ -528,10 +784,13 @@ object RaghavAnimeSettings {
                 context.startActivity(restartIntent)
                 Runtime.getRuntime().exit(0)
             }
-        } catch (_: Throwable) {}
+        } catch (e: Throwable) {
+            Log.d("RaghavAnimeSettings", "restart failed: ${e.javaClass.simpleName}")
+        }
     }
 
     private fun openFeatures(ctx: Context) {
+        val tv = isTv(ctx)
         subWindow(ctx, "FEATURES") { body ->
             body.addView(labelBlock(ctx, "Homepage recommendations",
                 "Recommended anime built from your watch history"))
@@ -550,7 +809,7 @@ object RaghavAnimeSettings {
 
             body.addView(actionRow(ctx, "Reset watch history",
                 "Deletes all watch time data and recommendations", "RESET") {
-                AlertDialog.Builder(ctx)
+                val dialog = AlertDialog.Builder(ctx)
                     .setTitle("Reset Watch History")
                     .setMessage("This deletes all watch time data and resets recommendations. Continue?")
                     .setPositiveButton("Reset") { _, _ ->
@@ -558,7 +817,9 @@ object RaghavAnimeSettings {
                         Toast.makeText(ctx, "Watch history reset", Toast.LENGTH_SHORT).show()
                     }
                     .setNegativeButton("Cancel", null)
-                    .show()
+                    .create()
+                dialog.show()
+                dialog.applyTvFocus(tv, focusNegative = true)
             })
 
             body.addView(saveAndRestartButton(ctx) {
@@ -568,11 +829,11 @@ object RaghavAnimeSettings {
     }
 
     private fun openPosters(ctx: Context) {
-        subWindow(ctx, "POSTERS") { body ->
+        val tv = isTv(ctx)
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+        subWindow(ctx, "POSTERS", onDismiss = { scope.cancel() }) { body ->
             body.addView(labelBlock(ctx, "Custom posters",
                 "Poster template and title labels"))
-
-            val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
             val templateField = EditText(ctx).apply {
                 hint = "https://…/{imdb_id}.jpg"
@@ -595,6 +856,40 @@ object RaghavAnimeSettings {
             fieldCard.addView(templateField, LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
             ))
+            if (tv) {
+                fun paintFieldFocus() {
+                    val focused = fieldCard.isFocused || templateField.isFocused
+                    fieldCard.background = fieldFocusBackground(ctx, focused)
+                }
+                makeFocusableOnTv(fieldCard, true)
+                fieldCard.setOnClickListener { showKeyboard(templateField) }
+                fieldCard.setOnFocusChangeListener { _, _ -> paintFieldFocus() }
+                templateField.setOnFocusChangeListener { _, _ -> paintFieldFocus() }
+                templateField.setOnClickListener { showKeyboard(templateField) }
+                val centerAndBack: (View, Int, KeyEvent) -> Boolean = { _, keyCode, event ->
+                    when (keyCode) {
+                        KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER,
+                        KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+                            if (event.action == KeyEvent.ACTION_UP) showKeyboard(templateField)
+                            true
+                        }
+                        KeyEvent.KEYCODE_BACK -> {
+                            if (event.action == KeyEvent.ACTION_UP) {
+                                val imm = ctx.getSystemService(Context.INPUT_METHOD_SERVICE)
+                                    as? InputMethodManager
+                                imm?.hideSoftInputFromWindow(
+                                    templateField.windowToken, 0
+                                )
+                            }
+                            true
+                        }
+                        else -> false
+                    }
+                }
+                fieldCard.isFocusableInTouchMode = false
+                fieldCard.setOnKeyListener(centerAndBack)
+                templateField.setOnKeyListener(centerAndBack)
+            }
 
             class Sample(
                 val label: String, val anilistId: Int, val imdbId: String,
@@ -644,7 +939,6 @@ object RaghavAnimeSettings {
                 }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             }
 
-            // guard against a slow load overwriting a newer preview
             var generation = 0
             fun reloadPreview() {
                 val gen = ++generation
@@ -663,9 +957,7 @@ object RaghavAnimeSettings {
                                 .replace("{anilist_id}", s.anilistId.toString())
                                 .replace("{type}", if (s.isMovie) "movie" else "series")
                         } ?: s.poster
-                        val bmp = try {
-                            withContext(Dispatchers.IO) { downloadPoster(url) }
-                        } catch (_: Exception) { null }
+                        val bmp = withContext(Dispatchers.IO) { downloadPoster(url) }
                         if (gen != generation) return@launch
                         if (bmp != null) {
                             images[i].setImageBitmap(bmp)
@@ -688,17 +980,45 @@ object RaghavAnimeSettings {
                 chips.addView(TextView(ctx).apply {
                     text = label; textSize = 12.5f; setTextColor(ACCENT_HI)
                     setTypeface(typeface, Typeface.BOLD)
-                    background = shape(SURFACE_2, 16, ctx, 1, BORDER_HI)
+                    background = if (tv) {
+                        focusBackground(
+                            shape(SURFACE_2, 16, ctx, 1, BORDER_HI),
+                            shape(0xFF3A3A40.toInt(), 16, ctx, 2, ACCENT_HI)
+                        )
+                    } else {
+                        shape(SURFACE_2, 16, ctx, 1, BORDER_HI)
+                    }
                     setPadding(dp(ctx, 14), dp(ctx, 7), dp(ctx, 14), dp(ctx, 7))
                     layoutParams = LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
                     ).apply { rightMargin = dp(ctx, 8) }
                     isClickable = true; isFocusable = true
+                    makeFocusableOnTv(this, tv)
+                    if (tv) {
+                        setOnFocusChangeListener { view, hasFocus ->
+                            (view as TextView).setTextColor(if (hasFocus) TEXT else ACCENT_HI)
+                        }
+                    }
                     setOnClickListener {
                         templateField.setText(url)
                         reloadPreview()
                     }
+                    clickOnCenterKey(tv)
+                    keepFocusInView()
                 })
+            }
+
+            if (tv) {
+                templateField.imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+                templateField.setOnEditorActionListener { _, actionId, _ ->
+                    if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
+                        reloadPreview()
+                        val imm = ctx.getSystemService(Context.INPUT_METHOD_SERVICE)
+                            as? InputMethodManager
+                        imm?.hideSoftInputFromWindow(templateField.windowToken, 0)
+                        true
+                    } else false
+                }
             }
 
             val (posterRow, _) = toggleRow(
@@ -743,9 +1063,15 @@ object RaghavAnimeSettings {
 
     private fun downloadPoster(url: String): Bitmap? = try {
         app.baseClient.newCall(Request.Builder().url(url).build()).execute().use { r ->
-            if (!r.isSuccessful) null else r.body?.byteStream()?.let { BitmapFactory.decodeStream(it) }
+            if (!r.isSuccessful) {
+                Log.d("RaghavAnimeSettings", "poster download failed: ${r.code}")
+                null
+            } else {
+                r.body?.byteStream()?.let { BitmapFactory.decodeStream(it) }
+            }
         }
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        Log.d("RaghavAnimeSettings", "poster download error: ${e.javaClass.simpleName}")
         null
     }
 
@@ -790,16 +1116,21 @@ object RaghavAnimeSettings {
 
             fun stepButton(label: String, onClick: () -> Unit): Button =
                 Button(ctx).apply {
+                    val tv = isTv(ctx)
                     text = label; textSize = 15f
                     setTextColor(TEXT)
-                    background = shape(SURFACE_2, 16, ctx, 1, BORDER_HI)
+                    background = if (tv) darkButtonFocusBackground(ctx, 16)
+                    else shape(SURFACE_2, 16, ctx, 1, BORDER_HI)
                     isAllCaps = false; setTypeface(typeface, Typeface.BOLD)
                     setPadding(dp(ctx, 14), dp(ctx, 8), dp(ctx, 14), dp(ctx, 8))
                     minHeight = 0; minWidth = 0
+                    makeFocusableOnTv(this, tv)
                     layoutParams = LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
                     ).apply { leftMargin = dp(ctx, 8) }
                     setOnClickListener { onClick() }
+                    clickOnCenterKey(tv)
+                    keepFocusInView()
                 }
 
             stepRow.addView(stepButton("-") {
@@ -861,13 +1192,18 @@ object RaghavAnimeSettings {
         }
         row.addView(col)
         row.addView(Button(ctx).apply {
+            val tv = isTv(ctx)
             text = btnText; textSize = 12f
             setTextColor(ACCENT_HI)
-            background = shape(SURFACE_2, 16, ctx, 1, BORDER_HI)
+            background = if (tv) darkButtonFocusBackground(ctx, 16)
+            else shape(SURFACE_2, 16, ctx, 1, BORDER_HI)
             isAllCaps = false; setTypeface(typeface, Typeface.BOLD)
             setPadding(dp(ctx, 14), dp(ctx, 8), dp(ctx, 14), dp(ctx, 8))
             minHeight = 0; minWidth = 0
+            makeFocusableOnTv(this, tv)
             setOnClickListener { onClick() }
+            clickOnCenterKey(tv)
+            keepFocusInView()
         })
         return row
     }
